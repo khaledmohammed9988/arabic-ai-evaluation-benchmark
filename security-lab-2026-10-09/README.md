@@ -1,6 +1,6 @@
 # Prompt injection against an objective LLM grader
 
-This is a new, AI-assisted portfolio exercise commissioned by Khaled Mohammed on October 9, 2026. Code development, execution and checking were assisted by an AI coding agent. It is not a previous client engagement, an independently authored security credential, or a test of a production service.
+This is a portfolio exercise, not client work. It is not a security credential or a test of a production service.
 
 ## Question and trust boundary
 
