@@ -1,0 +1,2 @@
+# The security lab records the fingerprint of its script, so line endings must not change.
+*.py text eol=lf

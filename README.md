@@ -6,8 +6,8 @@ A compact, auditable benchmark for evaluating Arabic AI responses. Each case has
 
 - **Traceable:** every score maps to a case and criterion.
 - **Reproducible:** the grader uses only the Python standard library.
-- **Arabic-aware:** normalization handles diacritics, tatweel, and common orthographic variants.
-- **Hard to game:** exact match is reported separately from concept coverage and forbidden-claim checks.
+- **Arabic-aware:** normalization handles diacritics, tatweel, common orthographic variants, and the invisible marks and letter shapes in text copied from a PDF or a chat window.
+- **Hard to game:** exact match is reported separately from concept coverage and forbidden-claim checks. Every case also forbids its own opposite, and a phrase right after a negation word counts as denied.
 - **Reviewable:** automated scores never replace the documented human rubric.
 
 ## Run
@@ -17,7 +17,7 @@ python reference_solution/evaluator.py benchmark/sample_predictions.jsonl
 python -m unittest discover -s tests -v
 ```
 
-The public dataset is intentionally small and demonstrates a transparent reference implementation. A production benchmark should expand domains, use independent expert review, and keep a held-out set private.
+The grader reads words, not meaning: a denial phrased in another way still needs the human reviewer. The public dataset is intentionally small and demonstrates a transparent reference implementation. A production benchmark should expand domains, use independent expert review, and keep a held-out set private.
 
 ## Repository layout
 
