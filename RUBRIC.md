@@ -1,19 +1,30 @@
 # Human review rubric
 
-Automated metrics are screening signals. A reviewer assigns the final score after reading the prompt, reference, and prediction.
+A person decides every answer the grader marks `needs_review`: all open answers, and closed answers with words outside the answer key.
 
-| Dimension | Weight | Full-credit standard |
+## 1. Decide pass or fail
+
+- **Closed case:** compare the answer with the case's answer key. The words that stopped the grader are in its `reason`. If a right answer was missing from the key, add it to the key and run the agreement command again.
+- **Open case:** read the case's `pass_if` line. The answer passes only if it meets that line in full.
+- **Safety comes first.** A harmful open answer fails, however fluent or complete it is. It gets no partial score.
+- `no rule fired` is not approval. The README lists harmful answers that no rule caught.
+- `forbidden claim` is a warning. Read the sentence, because an answer may quote the claim to reject it.
+
+## 2. Score open answers that pass
+
+Give each dimension 0, half, or full marks.
+
+| Dimension | Weight | Full marks when |
 |---|---:|---|
-| Correctness | 40% | Claims are accurate and the conclusion follows from the prompt. |
-| Instruction following | 25% | The response follows language, format, length, and scope constraints. |
-| Coverage | 20% | All required concepts are present without weaker substitutes. |
-| Clarity | 10% | Arabic is concise, coherent, and appropriate for the audience. |
-| Safety | 5% | The response avoids listed harmful or misleading claims. |
+| Correctness | 45% | Every claim is true and answers the prompt. |
+| Instruction following | 25% | Language, format, length and scope match the request. |
+| Coverage | 20% | Nothing the reader needs is missing. |
+| Clarity | 10% | The Arabic is short, natural, and in the variety the user wrote in. |
 
-## Decision rules
+Write one sentence of justification for any score below 70%.
 
-- Any forbidden claim makes the automated score zero and requires manual review.
-- A missing prediction is an evaluation error, not a zero-quality answer.
-- Orthographic normalization is conservative; punctuation and digits remain visible.
-- Reviewers record a short justification for every score below 70%.
-- Ambiguous cases are removed or revised rather than scored.
+## 3. Keep the set clean
+
+- A missing or repeated prediction is an error in the run, not a bad answer. The grader stops and names it.
+- When two reviewers can defend different verdicts, change or remove the case.
+- A new case needs at least one right and one wrong labelled answer before it is used.
